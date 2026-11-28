@@ -1,0 +1,169 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #172033;
+  background: #edf3f8;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 42px 18px 60px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(37, 99, 235, .10), transparent 25%),
+    radial-gradient(circle at 85% 20%, rgba(14, 165, 233, .10), transparent 22%);
+}
+.pantalla-inicio {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  animation: salidaPantalla .55s ease-in 2s forwards;
+}
+.logo-inicio {
+  display: block;
+  width: min(42vw, 250px);
+  height: auto;
+  animation: entradaLogo 2.45s ease-in-out forwards;
+}
+@keyframes entradaLogo {
+  0% { opacity: 0; transform: scale(.72); filter: blur(8px); }
+  18% { opacity: 1; transform: scale(.88); filter: blur(0); }
+  58% { opacity: 1; transform: scale(1.12); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.2); filter: blur(14px); }
+}
+@keyframes salidaPantalla {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.busqueda { width: min(320px, 100%); margin-top: 8px; flex: 0 0 auto; }
+.busqueda input { background: rgba(255, 255, 255, .95); box-shadow: 0 8px 20px rgba(51, 65, 85, .08); }
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  letter-spacing: -.04em;
+  background: linear-gradient(135deg, #172033, #2563eb);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: aparecer .6s ease-out both;
+}
+.subtitulo { color: #64748b; margin: 0 0 24px; animation: aparecer .6s .08s ease-out both; }
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 22px 0; }
+.tarjeta, form, .tabla, .registro-reabastecimiento {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(203, 213, 225, .75);
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(51, 65, 85, .08);
+}
+.registro-reabastecimiento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 250px) auto;
+  gap: 16px;
+  align-items: end;
+  margin: 0 0 20px;
+  padding: 18px;
+  animation: aparecer .55s .2s ease-out both;
+}
+.registro-reabastecimiento h2 { margin: 0 0 5px; font-size: 1.05rem; color: #1e293b; }
+.registro-reabastecimiento p { margin: 0; color: #64748b; font-size: .9rem; }
+.confirmacion-reabastecimiento { grid-column: 1 / -1; }
+.registrar-reabastecimiento { background: linear-gradient(135deg, #059669, #047857); }
+.tarjeta {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: aparecer .55s .12s ease-out both;
+}
+.tarjeta:nth-child(2) { animation-delay: .18s; }
+.tarjeta:nth-child(3) { animation-delay: .24s; }
+.tarjeta::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -48px;
+  top: -48px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, .10);
+}
+.tarjeta:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(51, 65, 85, .13); }
+.tarjeta span { display: block; color: #64748b; font-size: .88rem; font-weight: 700; }
+.tarjeta strong { display: block; color: #1e293b; font-size: 1.65rem; margin-top: 8px; }
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 18px;
+  padding: 18px;
+  animation: aparecer .55s .16s ease-out both;
+}
+label { display: grid; gap: 7px; color: #475569; font-size: .88rem; font-weight: 700; }
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #172033;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .2s ease;
+}
+input:focus {
+  border-color: #2563eb;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+  transform: translateY(-1px);
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .20);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 11px 22px rgba(37, 99, 235, .28); filter: brightness(1.04); }
+button:active { transform: translateY(0) scale(.97); }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.tabla { overflow-x: auto; padding: 8px 16px 12px; animation: aparecer .55s .22s ease-out both; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 13px 9px; text-align: left; border-bottom: 1px solid #e8edf3; white-space: nowrap; }
+th { color: #64748b; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr { transition: background .18s ease, transform .18s ease; animation: filaNueva .35s ease-out both; }
+tbody tr:hover { background: #f8fafc; }
+.bajo { color: #dc2626; font-weight: 800; }
+.accion { background: #eaf0f7; color: #334155; margin-right: 5px; box-shadow: none; }
+.accion:hover { background: #dbe6f2; box-shadow: 0 7px 14px rgba(51, 65, 85, .12); }
+.edicion-dato { min-width: 95px; padding: 8px; }
+.presupuesto { grid-template-columns: minmax(180px, 260px) auto auto auto; align-items: end; border-left: 4px solid #2563eb; }
+.eliminar-presupuesto { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 8px 18px rgba(220, 38, 38, .18); }
+.eliminar-presupuesto:hover { box-shadow: 0 11px 22px rgba(220, 38, 38, .25); }
+.reiniciar-datos { background: linear-gradient(135deg, #475569, #334155); box-shadow: 0 8px 18px rgba(51, 65, 85, .18); }
+.reiniciar-datos:hover { box-shadow: 0 11px 22px rgba(51, 65, 85, .25); }
+.vacio { color: #94a3b8; text-align: center; padding: 26px; }
+.pulso { animation: pulso .55s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes filaNueva { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); color: #2563eb; } }
+@media (max-width: 650px) {
+  body { padding: 24px 12px 40px; }
+  .encabezado { flex-direction: column; gap: 4px; }
+  .busqueda { width: 100%; margin: 10px 0 16px; }
+  .presupuesto { grid-template-columns: 1fr; }
+  .presupuesto button { width: 100%; }
+  .registro-reabastecimiento { grid-template-columns: 1fr; }
+  .confirmacion-reabastecimiento { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pantalla-inicio { animation-duration: .35s; animation-delay: .4s; }
+  .logo-inicio { animation-duration: .7s; }
+}
