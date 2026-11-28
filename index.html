@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de almacén</title>
+  <link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+  <div id="pantallaInicio" class="pantalla-inicio" aria-hidden="true">
+    <img class="logo-inicio" src="almacen.png" alt="" />
+  </div>
+
+  <header class="encabezado">
+    <div>
+      <h1>Control de almacén</h1>
+      <p class="subtitulo">Existencias, presupuesto, reposición y ventas semanales.</p>
+    </div>
+    <label class="busqueda">
+      Buscar productos
+      <input id="buscador" type="search" placeholder="Nombre o ubicación..." aria-label="Buscar producto por nombre o ubicación" />
+    </label>
+  </header>
+
+  <form id="formularioPresupuesto" class="presupuesto">
+    <label>Presupuesto disponible ($)<input id="presupuestoInput" type="number" min="0" step="0.01" required /></label>
+    <button type="submit">Guardar presupuesto</button>
+    <button type="button" id="eliminarPresupuesto" class="eliminar-presupuesto">Eliminar presupuesto</button>
+    <button type="button" id="reiniciarDatos" class="reiniciar-datos">Reiniciar todo</button>
+  </form>
+
+  <section class="resumen" aria-label="Resumen">
+    <div class="tarjeta"><span>Presupuesto disponible</span><strong id="presupuesto">$0.00</strong></div>
+    <div class="tarjeta"><span>Costo estimado de reabastecimiento</span><strong id="reabastecer">$0.00</strong></div>
+    <div class="tarjeta"><span>Ventas esta semana</span><strong id="ventas">0</strong></div>
+  </section>
+
+  <section class="registro-reabastecimiento" aria-labelledby="tituloReabastecimiento">
+    <div>
+      <h2 id="tituloReabastecimiento">Registrar reabastecimiento</h2>
+      <p>Al confirmar, se descontará el costo y las unidades quedarán en pedido. La existencia actual se mantiene hasta que la actualices al recibirlas.</p>
+    </div>
+    <label>Costo a descontar<input id="costoReabastecimiento" type="text" value="$0.00" readonly /></label>
+    <button id="registrarReabastecimiento" class="registrar-reabastecimiento" type="button">Registrar y descontar</button>
+    <p id="mensajeReabastecimiento" class="confirmacion-reabastecimiento" aria-live="polite"></p>
+  </section>
+
+  <form id="formulario">
+    <label>Producto<input id="nombre" required maxlength="60" placeholder="Ej. Café" /></label>
+    <label>Ubicación<input id="ubicacion" required maxlength="60" placeholder="Ej. Pasillo A, estante 2" /></label>
+    <label>Existencias<input id="existencia" type="number" min="0" step="1" required /></label>
+    <label>Stock mínimo<input id="minimo" type="number" min="0" step="1" required /></label>
+    <label>Costo por unidad ($)<input id="costo" type="number" min="0" step="0.01" required /></label>
+    <button type="submit">Agregar producto</button>
+  </form>
+
+  <section class="tabla">
+    <table>
+      <thead><tr><th>Producto</th><th>Ubicación</th><th>Existencia</th><th>Stock mínimo</th><th>En pedido</th><th>Reabastecer</th><th>Costo unitario</th><th>Acciones</th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table>
+    <p id="mensajeVacio" class="vacio">Aún no hay productos registrados.</p>
+  </section>
+
+  <script src="prototipo.js" defer></script>
+</body>
